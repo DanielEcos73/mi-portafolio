@@ -1,0 +1,26 @@
+REDISEÑO DEL PORTAFOLIO - CÓMO SUBIRLO
+======================================
+
+1. Copia el contenido de este zip dentro de la carpeta de tu proyecto "mi-portafolio"
+   y acepta reemplazar los archivos (mantienen las mismas rutas).
+
+2. En esa carpeta, ejecuta:
+     npm install
+     npx ng deploy --base-href /mi-portafolio/
+   (publica en la rama gh-pages, igual que antes)
+
+3. Guarda los cambios del código en la rama main:
+     git add .
+     git commit -m "Rediseño del portafolio con demos de sistemas"
+     git push
+
+Qué cambió
+----------
+- Portada nueva: presentación, métricas, demos destacadas, stack y certificaciones.
+- Página de proyectos en tarjetas, con filtro "Con demo" y reproductor de video.
+- 5 videos demo en public/demos (datos ficticios): Central de Pedidos, cuadres por correo,
+  chequeo diario y alertas, reporte de producción y sorteos.
+- 6 proyectos nuevos y descripciones actualizadas en src/app/data/portafolio.data.ts.
+- Experiencia: ingreso en marzo de 2025 y logros del puesto actual.
+- Stack: MariaDB/MySQL, Express, Google Apps Script, PM2 y Docker.
+- Se quitó el enlace de LinkedIn que apuntaba a "TU-USUARIO-REAL".

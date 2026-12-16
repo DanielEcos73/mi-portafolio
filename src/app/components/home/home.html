@@ -1,102 +1,110 @@
-<div class="portfolio-container">
-  <aside class="sidebar">
-    <img src="assets/DANIEL.png" alt="Foto de Daniel Armando Ecos" class="profile-pic" width="296" height="296">
-
-    <h1 class="name">Daniel Armando Ecos</h1>
-    <p class="username">Analista de Datos & Desarrollador Web</p>
-    <p class="bio">SQL Server · Power BI · Modelado de datos · Angular · Node.js</p>
-
-    <a class="edit-profile-btn" href="assets/CV_Daniel_Ecos_Chirinos2.pdf" download="CV_Daniel_Ecos_Chirinos2.pdf">
-      📄 Descargar CV
-    </a>
-
-    <div class="info">
-      <p>📍 Lima, Perú</p>
-      <p>✉️ <a href="mailto:daniaecos73&#64;gmail.com">daniaecos73&#64;gmail.com</a></p>
-      <p>🎓 Bachiller en Ingeniería de Sistemas – U.N. San Luis Gonzaga de Ica</p>
+<!-- ===== Hero ===== -->
+<section class="hero contenedor">
+  <div class="hero-texto">
+    <p class="eyebrow">Ingeniero de Sistemas · Lima, Perú</p>
+    <h1 class="hero-nombre">Daniel Armando Ecos</h1>
+    <p class="hero-rol">Desarrollador Full Stack · Automatización y sistemas en producción</p>
+    <p class="hero-bio">
+      Diseño, construyo y opero los sistemas que una cadena de 10 salas usa todos los días:
+      pedidos, recaudo, reportes automáticos por correo, sorteos y control de máquinas.
+      Del modelo de datos al servidor en producción.
+    </p>
+    <div class="hero-acciones">
+      <a class="btn btn-primario" routerLink="/proyectos">Ver proyectos y demos</a>
+      <a class="btn btn-secundario" href="assets/CV_Daniel_Ecos_Chirinos2.pdf" download="CV_Daniel_Ecos_Chirinos.pdf">Descargar CV</a>
     </div>
+    <ul class="hero-info">
+      <li><a href="mailto:daniaecos73&#64;gmail.com">daniaecos73&#64;gmail.com</a></li>
+      <li><a href="https://github.com/danielecos73" target="_blank" rel="noopener">github.com/danielecos73</a></li>
+      <li>Bachiller en Ingeniería de Sistemas · U.N. San Luis Gonzaga de Ica</li>
+    </ul>
+  </div>
+  <div class="hero-foto">
+    <img src="assets/DANIEL.png" alt="Foto de Daniel Armando Ecos" width="320" height="320">
+  </div>
+</section>
 
-    <div class="achievements">
-      <h3>Certificaciones</h3>
-      <div class="badges-achievements">
-        @for (cert of certificaciones; track cert.nombre) {
-          <button type="button"
-                  class="tooltip-container achievement-badge"
-                  [attr.data-tooltip]="cert.nombre"
-                  [attr.aria-label]="'Ver certificado: ' + cert.nombre"
-                  (click)="abrirModal(cert)">
-            <img [src]="cert.icono" alt="" width="24" height="24" loading="lazy">
-          </button>
-        }
+<!-- ===== Métricas ===== -->
+<section class="contenedor">
+  <dl class="metricas">
+    @for (m of metricas; track m.etiqueta) {
+      <div class="metrica"><dt>{{ m.valor }}</dt><dd>{{ m.etiqueta }}</dd></div>
+    }
+  </dl>
+</section>
+
+<!-- ===== Demos destacadas ===== -->
+<section class="contenedor bloque">
+  <p class="eyebrow">Demos</p>
+  <h2 class="titulo-seccion">Sistemas en producción</h2>
+  <p class="sub-seccion">Recreaciones con datos ficticios de sistemas que construí y mantengo. Haz clic para ver cómo funcionan.</p>
+  <div class="grid-destacados">
+    @for (p of destacados; track p.titulo) {
+      <app-proyecto-card [proyecto]="p" (verDemo)="demoActiva.set($event)" />
+    }
+  </div>
+  <a class="ver-todos" routerLink="/proyectos">Ver los 15 proyectos →</a>
+</section>
+
+<!-- ===== Qué hago ===== -->
+<section class="contenedor bloque">
+  <p class="eyebrow">Qué hago</p>
+  <h2 class="titulo-seccion">Del dato al sistema en producción</h2>
+  <div class="pilares">
+    <article class="pilar">
+      <h3>Sistemas web full stack</h3>
+      <p>Aplicaciones Angular y Node.js con APIs REST, autenticación JWT e integración con hardware: biométricos, ticketeras térmicas e impresoras Bluetooth.</p>
+    </article>
+    <article class="pilar">
+      <h3>Automatización y reportes</h3>
+      <p>Procesos programados que consultan la base de datos y envían cuadres, reportes de producción y alertas por correo, sin trabajo manual.</p>
+    </article>
+    <article class="pilar">
+      <h3>Datos y operación</h3>
+      <p>Modelado en SQL Server, MariaDB y MySQL, migraciones sin pérdida, servidores con PM2 e IIS, respaldos y documentación para que otros puedan operar.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Stack ===== -->
+<section class="contenedor bloque">
+  <p class="eyebrow">Stack</p>
+  <h2 class="titulo-seccion">Tecnologías</h2>
+  <div class="tech-stack">
+    @for (tech of techStack; track tech.nombre) {
+      <div class="tooltip-container"
+           [attr.data-tooltip]="'Nivel: ' + tech.nivel"
+           [style.--bg-color]="tech.bg"
+           [style.--text-color]="tech.text">
+        <img [src]="tech.url" [alt]="tech.nombre + ' – ' + tech.nivel" loading="lazy">
       </div>
-    </div>
-  </aside>
+    }
+  </div>
+</section>
 
-  <main class="main-content">
-    <section class="section">
-      <h2 class="section-title">Sobre mí</h2>
-      <p>
-        Ingeniero de Sistemas con casi dos años de experiencia transformando datos operativos en
-        información útil para la toma de decisiones. Combino análisis y modelado de datos con
-        desarrollo web full-stack para construir el sistema que captura los datos y también el
-        que los explica.
-      </p>
-    </section>
+<!-- ===== Certificaciones ===== -->
+<section class="contenedor bloque">
+  <p class="eyebrow">Formación</p>
+  <h2 class="titulo-seccion">Certificaciones</h2>
+  <div class="certs">
+    @for (cert of certificaciones; track cert.nombre) {
+      <button type="button" class="cert" (click)="abrirModal(cert)" [attr.aria-label]="'Ver certificado: ' + cert.nombre">
+        <img [src]="cert.icono" alt="" width="22" height="22" loading="lazy">
+        <span>{{ cert.nombre }}</span>
+      </button>
+    }
+  </div>
+</section>
 
-    <section class="section">
-      <h2 class="section-title">Qué hago</h2>
-      <div class="pilares">
-        <article class="pilar">
-          <h3>📊 Análisis de datos</h3>
-          <p>Consultas SQL, limpieza de datos, dashboards en Power BI y KPIs para áreas operativas.</p>
-        </article>
-        <article class="pilar">
-          <h3>🗄️ Almacenamiento y modelado</h3>
-          <p>Diseño de modelos relacionales y dimensionales en SQL Server, integridad y rendimiento.</p>
-        </article>
-        <article class="pilar">
-          <h3>💻 Desarrollo web</h3>
-          <p>Aplicaciones Angular + Node.js, APIs REST e integración con hardware (biométricos, IoT).</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Experiencia</h2>
-      <p>
-        <strong>Programador y Analista de Sistemas — Game Group S.A.C.</strong><br>
-        Diseñé desde cero la arquitectura de un sistema biométrico a nivel nacional para más de 1,200 empleados.
-      </p>
-      <p>
-        <strong>INEI</strong><br>
-        Procesamiento de grandes volúmenes de datos estadísticos y modelado de procesos (BPM).
-      </p>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Stack tecnológico</h2>
-      <div class="tech-stack">
-        @for (tech of techStack; track tech.nombre) {
-          <div class="tooltip-container"
-               [attr.data-tooltip]="'Nivel: ' + tech.nivel"
-               [style.--bg-color]="tech.bg"
-               [style.--text-color]="tech.text">
-            <img [src]="tech.url" [alt]="tech.nombre + ' – ' + tech.nivel" loading="lazy">
-          </div>
-        }
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Contacto</h2>
-      <div class="tech-stack">
-        <a href="mailto:daniaecos73@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></a>
-        <a href="https://linkedin.com/in/TU-USUARIO-REAL" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-        <a href="https://github.com/danielecos73" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-      </div>
-    </section>
-  </main>
-</div>
+<!-- ===== Contacto ===== -->
+<section class="contenedor bloque contacto">
+  <h2 class="titulo-seccion">¿Conversamos?</h2>
+  <p class="sub-seccion">Disponible para proyectos de desarrollo, automatización y datos.</p>
+  <div class="hero-acciones">
+    <a class="btn btn-primario" href="mailto:daniaecos73&#64;gmail.com">Escríbeme</a>
+    <a class="btn btn-secundario" href="https://github.com/danielecos73" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
 
 @if (certificadoActivo(); as cert) {
   <div class="cert-modal-overlay" (click)="cerrarModal()" role="dialog" aria-modal="true" [attr.aria-label]="cert.nombre">
@@ -105,4 +113,8 @@
       <img [src]="cert.imagen" [alt]="'Certificado: ' + cert.nombre" class="cert-img">
     </div>
   </div>
+}
+
+@if (demoActiva(); as p) {
+  <app-demo-modal [proyecto]="p" (cerrar)="demoActiva.set(null)" />
 }

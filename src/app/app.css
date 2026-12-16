@@ -7,7 +7,7 @@
   grid-template-columns: 1fr auto 1fr; /* izquierda | centro | derecha */
   align-items: center;
   padding: 14px 30px;
-  background: rgba(1, 4, 9, 0.9);
+  background: rgba(13, 17, 23, 0.82);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--borde);
 }
