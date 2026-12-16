@@ -41,7 +41,8 @@
                   "maximumError": "16kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "baseHref": "/mi-portafolio/"
             },
             "development": {
               "optimization": false,
